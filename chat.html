@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat - Faculty Help Line</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">🛡️ Survivor Support</div>
+                <div class="navbar-nav">
+                    <a href="victim.html" class="nav-link">Dashboard</a>
+                    <a href="seek-help.html" class="nav-link">Seek Help</a>
+                    <a href="chat.html" class="nav-link">Chat</a>
+                    <a href="legal.html" class="nav-link">Legal Rights</a>
+                    <a href="resources.html" class="nav-link">Resources</a>
+                    <div class="user-menu">
+                        <div class="user-avatar">U</div>
+                        <a href="index.html" class="nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px; max-width: 1000px;">
+        <div class="chat-container fade-in">
+            <div class="chat-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="message-avatar">SC</div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 18px;">Faculty Help Line</div>
+                        <div class="status-text" style="font-size: 12px; opacity: 0.9;">Connecting...</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <button id="voiceCallBtn" class="btn btn-primary" style="padding: 8px 16px; font-size: 14px;" onclick="toggleVoiceCall()">
+                        🎤 Voice Call with AI
+                    </button>
+                    <span class="badge badge-success">Active</span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message system-message" style="text-align: center; margin: 20px 0;">
+                    <div style="font-size: 14px; color: var(--text-secondary); font-style: italic;">
+                        Connecting to Faculty Help Line...
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="messageInput" placeholder="Type your message... (All conversations are confidential and encrypted)">
+                <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+            </div>
+            <div style="padding: 12px; background: #f7fafc; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-secondary);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span>💬 You'll receive responses from counselors or AI assistant</span>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="preferHuman" style="cursor: pointer;">
+                        <span>Prefer human counselor only</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+            <div class="card-header">
+                <h2 class="card-title">🔒 Privacy & Confidentiality</h2>
+            </div>
+            <div class="card-body">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 8px 0; display: flex; align-items: start;">
+                        <span style="margin-right: 12px;">✓</span>
+                        <span>All conversations are encrypted end-to-end</span>
+                    </li>
+                    <li style="padding: 8px 0; display: flex; align-items: start;">
+                        <span style="margin-right: 12px;">✓</span>
+                        <span>Your identity remains anonymous</span>
+                    </li>
+                    <li style="padding: 8px 0; display: flex; align-items: start;">
+                        <span style="margin-right: 12px;">✓</span>
+                        <span>Chat history is stored securely and privately</span>
+                    </li>
+                    <li style="padding: 8px 0; display: flex; align-items: start;">
+                        <span style="margin-right: 12px;">✓</span>
+                        <span>Counselors are trained professionals bound by confidentiality</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.io Client Library -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    
+    <script>
+        // Initialize Socket.io connection
+        const socket = io('http://localhost:3002', {
+            transports: ['websocket', 'polling']
+        });
+
+        const messagesDiv = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const chatHeader = document.querySelector('.chat-header');
+        
+        // Get username from localStorage or prompt
+        let username = localStorage.getItem('chatUsername') || 'Student';
+        let isTyping = false;
+        let typingTimeout;
+        
+        // Voice call variables
+        let isVoiceCallActive = false;
+        let recognition = null;
+        let synthesis = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Join chat on connection
+        socket.on('connect', () => {
+            console.log('Connected to live chat server');
+            socket.emit('join-chat', {
+                username: username,
+                role: 'student'
+            });
+            
+            // Update connection status
+            updateConnectionStatus(true);
+        });
+
+        socket.on('disconnect', () => {
+            console.log('Disconnected from server');
+            updateConnectionStatus(false);
+        });
+
+        // Receive messages
+        socket.on('message', (data) => {
+            addMessage(data, data.socketId === socket.id);
+        });
+
+        // Receive chat history
+        socket.on('chat-history', (history) => {
+            messagesDiv.innerHTML = '';
+            history.forEach(msg => {
+                addMessage(msg, msg.socketId === socket.id);
+            });
+            scrollToBottom();
+        });
+
+        // Online count update
+        socket.on('online-count', (count) => {
+            updateOnlineCount(count);
+        });
+
+        // User joined/left notifications
+        socket.on('user-joined', (data) => {
+            addSystemMessage(data.message);
+        });
+
+        socket.on('user-left', (data) => {
+            addSystemMessage(data.message);
+        });
+
+        // Typing indicator
+        socket.on('user-typing', (data) => {
+            if (data.username !== username) {
+                showTypingIndicator(data.username, data.isTyping);
+            }
+        });
+
+        // Functions
+        function addMessage(data, isSent = false) {
+            const messageDiv = document.createElement('div');
+            const isCounselor = data.type === 'counselor' || data.role === 'counselor';
+            const isAI = data.type === 'ai' || data.role === 'ai';
+            
+            if (isSent) {
+                messageDiv.className = 'message sent';
+            } else if (isCounselor) {
+                messageDiv.className = 'message counselor-response';
+            } else if (isAI) {
+                messageDiv.className = 'message ai-response';
+            } else {
+                messageDiv.className = 'message';
+            }
+            
+            const time = new Date(data.timestamp).toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            let avatar, senderName;
+            if (isSent) {
+                avatar = 'You';
+                senderName = 'You';
+            } else if (isCounselor) {
+                avatar = 'C';
+                senderName = 'Counselor';
+            } else if (isAI) {
+                avatar = 'AI';
+                senderName = 'AI Assistant';
+            } else {
+                avatar = data.username === 'System' ? 'SYS' : data.username.charAt(0).toUpperCase();
+                senderName = data.username;
+            }
+            
+            // Check if this is a reply to another message
+            let replyIndicator = '';
+            if (data.replyTo && !isSent) {
+                replyIndicator = '<div style="font-size: 11px; opacity: 0.7; margin-bottom: 4px; font-style: italic;">↳ Replying to your message</div>';
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div>
+                    ${replyIndicator}
+                    <div class="message-content">
+                        ${escapeHtml(data.message)}
+                        ${isAI ? '<span style="display: inline-block; padding: 2px 8px; background: rgba(255,255,255,0.3); border-radius: 12px; font-size: 10px; margin-left: 8px;">AI</span>' : ''}
+                    </div>
+                    <div class="message-time">
+                        ${time} 
+                        ${!isSent ? `• ${senderName}` : ''}
+                        ${isCounselor ? ' <span style="color: var(--success-color);">👤 Human</span>' : ''}
+                    </div>
+                </div>
+            `;
+            
+            messagesDiv.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function addSystemMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message system-message';
+            messageDiv.style.textAlign = 'center';
+            messageDiv.style.margin = '8px 0';
+            messageDiv.innerHTML = `
+                <div style="font-size: 12px; color: var(--text-secondary); font-style: italic;">
+                    ${escapeHtml(message)}
+                </div>
+            `;
+            messagesDiv.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+
+            const preferHuman = document.getElementById('preferHuman')?.checked || false;
+
+            socket.emit('send-message', {
+                message: message,
+                username: username,
+                useAI: !preferHuman // Only use AI if not preferring human
+            });
+
+            messageInput.value = '';
+            stopTyping();
+        }
+
+        function scrollToBottom() {
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function updateConnectionStatus(connected) {
+            const statusBadge = chatHeader.querySelector('.badge');
+            if (statusBadge) {
+                statusBadge.textContent = connected ? 'Online' : 'Offline';
+                statusBadge.className = connected ? 'badge badge-success' : 'badge badge-danger';
+            }
+        }
+
+        function updateOnlineCount(count) {
+            const statusText = chatHeader.querySelector('.status-text');
+            if (statusText) {
+                statusText.textContent = `${count} ${count === 1 ? 'person' : 'people'} online`;
+            }
+        }
+
+        function showTypingIndicator(username, typing) {
+            // Remove existing typing indicator
+            const existing = document.getElementById('typing-indicator');
+            if (existing) {
+                existing.remove();
+            }
+
+            if (typing) {
+                const typingDiv = document.createElement('div');
+                typingDiv.id = 'typing-indicator';
+                typingDiv.className = 'message';
+                typingDiv.innerHTML = `
+                    <div class="message-avatar">${username.charAt(0).toUpperCase()}</div>
+                    <div>
+                        <div class="message-content" style="font-style: italic; opacity: 0.7;">
+                            ${username} is typing...
+                        </div>
+                    </div>
+                `;
+                messagesDiv.appendChild(typingDiv);
+                scrollToBottom();
+            }
+        }
+
+        function handleTyping() {
+            if (!isTyping) {
+                isTyping = true;
+                socket.emit('typing', { isTyping: true });
+            }
+
+            clearTimeout(typingTimeout);
+            typingTimeout = setTimeout(() => {
+                stopTyping();
+            }, 1000);
+        }
+
+        function stopTyping() {
+            if (isTyping) {
+                isTyping = false;
+                socket.emit('typing', { isTyping: false });
+            }
+            clearTimeout(typingTimeout);
+        }
+
+        // Event listeners
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            } else {
+                handleTyping();
+            }
+        });
+
+        messageInput.addEventListener('input', handleTyping);
+
+        // Voice Call Functions
+        function toggleVoiceCall() {
+            if (!isVoiceCallActive) {
+                startVoiceCall();
+            } else {
+                stopVoiceCall();
+            }
+        }
+
+        function startVoiceCall() {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('Your browser does not support voice recognition. Please use Chrome or Edge.');
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                isVoiceCallActive = true;
+                document.getElementById('voiceCallBtn').textContent = '🔴 End Call';
+                document.getElementById('voiceCallBtn').classList.remove('btn-primary');
+                document.getElementById('voiceCallBtn').classList.add('btn-danger');
+                addSystemMessage('Voice call started. Speak your question...');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[event.results.length - 1][0].transcript;
+                console.log('You said:', transcript);
+                
+                // Send to AI and get response
+                socket.emit('request-voice-call', {
+                    message: transcript
+                });
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                if (event.error === 'no-speech') {
+                    recognition.start(); // Restart if no speech detected
+                }
+            };
+
+            recognition.onend = () => {
+                if (isVoiceCallActive) {
+                    recognition.start(); // Restart if call is still active
+                }
+            };
+
+            recognition.start();
+        }
+
+        function stopVoiceCall() {
+            isVoiceCallActive = false;
+            if (recognition) {
+                recognition.stop();
+            }
+            if (currentUtterance) {
+                synthesis.cancel();
+            }
+            document.getElementById('voiceCallBtn').textContent = '🎤 Voice Call with AI';
+            document.getElementById('voiceCallBtn').classList.remove('btn-danger');
+            document.getElementById('voiceCallBtn').classList.add('btn-primary');
+            addSystemMessage('Voice call ended.');
+        }
+
+        // Handle voice call response from server
+        socket.on('voice-call-response', (data) => {
+            if (isVoiceCallActive && data.text) {
+                // Speak the AI response
+                const utterance = new SpeechSynthesisUtterance(data.text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                currentUtterance = utterance;
+                synthesis.speak(utterance);
+                
+                // Also add to chat
+                addMessage({
+                    id: Date.now(),
+                    username: 'AI Assistant',
+                    message: data.text,
+                    timestamp: data.timestamp,
+                    type: 'ai',
+                    role: 'ai'
+                }, false);
+            }
+        });
+
+        // Initialize
+        scrollToBottom();
+    </script>
+</body>
+</html>
+

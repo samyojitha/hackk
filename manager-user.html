@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users - Admin Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">🛡️ Admin Portal</div>
+                <div class="navbar-nav">
+                    <a href="admin.html" class="nav-link">Dashboard</a>
+                    <a href="manager-user.html" class="nav-link">Manage Users</a>
+                    <a href="chat-requests.html" class="nav-link">Chat Requests</a>
+                    <div class="user-menu">
+                        <div class="user-avatar">A</div>
+                        <a href="index.html" class="nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px;">
+        <div class="dashboard-header fade-in">
+            <h1 class="dashboard-title">👥 Manage Users</h1>
+            <p class="dashboard-subtitle">View, edit, and manage all user accounts</p>
+        </div>
+
+        <div style="display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
+            <input type="text" class="form-input" placeholder="Search users..." style="flex: 1; min-width: 200px;">
+            <select class="form-select" style="width: 200px;">
+                <option>All Roles</option>
+                <option>Survivor</option>
+                <option>Counsellor</option>
+                <option>Legal Advisor</option>
+                <option>Admin</option>
+            </select>
+            <select class="form-select" style="width: 200px;">
+                <option>All Status</option>
+                <option>Active</option>
+                <option>Inactive</option>
+                <option>Suspended</option>
+            </select>
+            <button class="btn btn-primary">Add New User</button>
+        </div>
+
+        <div class="card fade-in">
+            <div class="card-header">
+                <h2 class="card-title">User Management</h2>
+                <p class="card-subtitle">Total Users: 1,234 | Active: 1,089 | Inactive: 145</p>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#USR-001</td>
+                                <td>Anonymous User A</td>
+                                <td>user1@example.com</td>
+                                <td><span class="badge badge-primary">Survivor</span></td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>2 hours ago</td>
+                                <td>
+                                    <div style="display: flex; gap: 8px;">
+                                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                                        <button class="btn btn-sm btn-outline">Suspend</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#USR-002</td>
+                                <td>Sarah Counselor</td>
+                                <td>sarah@example.com</td>
+                                <td><span class="badge badge-secondary">Counsellor</span></td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>5 hours ago</td>
+                                <td>
+                                    <div style="display: flex; gap: 8px;">
+                                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                                        <button class="btn btn-sm btn-outline">Suspend</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#USR-003</td>
+                                <td>John Legal</td>
+                                <td>john@example.com</td>
+                                <td><span class="badge badge-accent">Legal Advisor</span></td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>1 day ago</td>
+                                <td>
+                                    <div style="display: flex; gap: 8px;">
+                                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                                        <button class="btn btn-sm btn-outline">Suspend</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#USR-004</td>
+                                <td>Anonymous User B</td>
+                                <td>user2@example.com</td>
+                                <td><span class="badge badge-primary">Survivor</span></td>
+                                <td><span class="badge badge-warning">Inactive</span></td>
+                                <td>2 days ago</td>
+                                <td>
+                                    <div style="display: flex; gap: 8px;">
+                                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                                        <button class="btn btn-sm btn-outline">Activate</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#USR-005</td>
+                                <td>Dr. Emily Johnson</td>
+                                <td>emily@example.com</td>
+                                <td><span class="badge badge-secondary">Counsellor</span></td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>3 hours ago</td>
+                                <td>
+                                    <div style="display: flex; gap: 8px;">
+                                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                                        <button class="btn btn-sm btn-outline">Suspend</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#USR-006</td>
+                                <td>Anonymous User C</td>
+                                <td>user3@example.com</td>
+                                <td><span class="badge badge-primary">Survivor</span></td>
+                                <td><span class="badge badge-danger">Suspended</span></td>
+                                <td>1 week ago</td>
+                                <td>
+                                    <div style="display: flex; gap: 8px;">
+                                        <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                                        <button class="btn btn-sm btn-success">Reactivate</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="color: var(--text-secondary);">Showing 1-6 of 1,234 users</div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-outline btn-sm">Previous</button>
+                    <button class="btn btn-primary btn-sm">1</button>
+                    <button class="btn btn-outline btn-sm">2</button>
+                    <button class="btn btn-outline btn-sm">3</button>
+                    <button class="btn btn-outline btn-sm">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 32px;">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📊 User Statistics</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Survivors</span>
+                            <span style="font-weight: 600;">856 (69%)</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 69%; background: var(--primary-gradient);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Counsellors</span>
+                            <span style="font-weight: 600;">234 (19%)</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 19%; background: var(--secondary-gradient);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Legal Advisors</span>
+                            <span style="font-weight: 600;">98 (8%)</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 8%; background: var(--accent-gradient);"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Admins</span>
+                            <span style="font-weight: 600;">46 (4%)</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 4%; background: var(--success-gradient);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">⚙️ Bulk Actions</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 16px;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="form-checkbox">
+                            <span>Select all users</span>
+                        </label>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <button class="btn btn-primary" style="width: 100%;">Export Selected Users</button>
+                        <button class="btn btn-secondary" style="width: 100%;">Send Email to Selected</button>
+                        <button class="btn btn-outline" style="width: 100%;">Bulk Status Update</button>
+                        <button class="btn btn-outline" style="width: 100%;">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

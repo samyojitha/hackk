@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counselor Chat - Faculty Help Line</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .message-thread {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #f7fafc;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-color);
+        }
+        .message-thread.awaiting-response {
+            background: #fff5f5;
+            border-left-color: var(--danger-color);
+        }
+        .message-thread.responded {
+            background: #f0fff4;
+            border-left-color: var(--success-color);
+        }
+        .reply-button {
+            margin-top: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        .counselor-message {
+            background: var(--accent-gradient);
+            color: white;
+        }
+        .ai-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            opacity: 0.9;
+        }
+        .ai-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 12px;
+            font-size: 10px;
+            margin-left: 8px;
+        }
+        .pending-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">🛡️ Counselor Portal</div>
+                <div class="navbar-nav">
+                    <a href="counsellor.html" class="nav-link">Dashboard</a>
+                    <a href="counselor-chat.html" class="nav-link active">Live Chat</a>
+                    <a href="chat-requests.html" class="nav-link">Chat Requests</a>
+                    <div class="user-menu">
+                        <div class="user-avatar">C</div>
+                        <a href="index.html" class="nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px; max-width: 1400px;">
+        <div class="dashboard-header fade-in">
+            <h1 class="dashboard-title">Live Chat - Faculty Help Line</h1>
+            <p class="dashboard-subtitle">Respond to student messages in real-time</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+            <!-- Pending Messages Panel -->
+            <div class="card fade-in">
+                <div class="card-header" style="position: relative;">
+                    <h2 class="card-title">📬 Pending Messages</h2>
+                    <span class="pending-count" id="pendingCount">0</span>
+                </div>
+                <div class="card-body" style="max-height: 500px; overflow-y: auto;" id="pendingMessages">
+                    <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                        No pending messages
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Chat Panel -->
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">💬 Active Chat</h2>
+                </div>
+                <div class="chat-container" style="height: 500px;">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message system-message" style="text-align: center; margin: 20px 0;">
+                            <div style="font-size: 14px; color: var(--text-secondary); font-style: italic;">
+                                Waiting for messages...
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="messageInput" placeholder="Type your response...">
+                        <button class="btn btn-primary" onclick="sendCounselorMessage()">Send</button>
+                    </div>
+                </div>
+                <div style="padding: 12px; background: #f7fafc; border-top: 1px solid var(--border-color);">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="aiToggle" checked>
+                        <span style="font-size: 14px;">Enable AI auto-responses for students</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Chat History -->
+        <div class="card fade-in" style="margin-top: 24px;">
+            <div class="card-header">
+                <h2 class="card-title">📋 Full Chat History</h2>
+            </div>
+            <div class="card-body" style="max-height: 400px; overflow-y: auto;" id="fullHistory">
+                <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                    No messages yet
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socket.io Client Library -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    
+    <script>
+        const socket = io('http://localhost:3002', {
+            transports: ['websocket', 'polling']
+        });
+
+        const messagesDiv = document.getElementById('chatMessages');
+        const pendingDiv = document.getElementById('pendingMessages');
+        const fullHistoryDiv = document.getElementById('fullHistory');
+        const messageInput = document.getElementById('messageInput');
+        const pendingCount = document.getElementById('pendingCount');
+        let selectedMessage = null;
+        let allMessages = [];
+
+        // Join as counselor
+        socket.on('connect', () => {
+            console.log('Counselor connected');
+            socket.emit('join-chat', {
+                username: 'Counselor',
+                role: 'counselor'
+            });
+        });
+
+        // Receive new student messages
+        socket.on('new-message', (data) => {
+            if (data.type === 'student') {
+                addPendingMessage(data);
+                updatePendingCount();
+            }
+        });
+
+        // Receive all messages
+        socket.on('message', (data) => {
+            allMessages.push(data);
+            addMessageToHistory(data);
+            if (data.type === 'student' && !data.responded) {
+                addPendingMessage(data);
+            }
+            updatePendingCount();
+        });
+
+        // Receive chat history
+        socket.on('chat-history', (history) => {
+            allMessages = history;
+            fullHistoryDiv.innerHTML = '';
+            history.forEach(msg => {
+                addMessageToHistory(msg);
+                if (msg.type === 'student' && !msg.responded) {
+                    addPendingMessage(msg);
+                }
+            });
+            updatePendingCount();
+        });
+
+        // Receive pending messages
+        socket.on('pending-messages', (messages) => {
+            pendingDiv.innerHTML = '';
+            messages.forEach(msg => {
+                addPendingMessage(msg);
+            });
+            updatePendingCount();
+        });
+
+        // AI response notification
+        socket.on('ai-response', (data) => {
+            allMessages.push(data);
+            addMessageToHistory(data);
+        });
+
+        function addPendingMessage(data) {
+            const existing = pendingDiv.querySelector(`[data-message-id="${data.id}"]`);
+            if (existing) return;
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message-thread awaiting-response';
+            messageDiv.dataset.messageId = data.id;
+            
+            const time = new Date(data.timestamp).toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            messageDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                    <div>
+                        <strong>${escapeHtml(data.username)}</strong>
+                        <span style="font-size: 12px; color: var(--text-secondary); margin-left: 8px;">${time}</span>
+                    </div>
+                </div>
+                <div style="background: white; padding: 12px; border-radius: var(--radius-sm); margin-bottom: 8px;">
+                    ${escapeHtml(data.message)}
+                </div>
+                <button class="btn btn-primary btn-sm reply-button" onclick="selectMessage(${data.id})">
+                    Reply to this message
+                </button>
+            `;
+            
+            pendingDiv.insertBefore(messageDiv, pendingDiv.firstChild);
+        }
+
+        function selectMessage(messageId) {
+            selectedMessage = messageId;
+            const message = allMessages.find(m => m.id === messageId);
+            if (message) {
+                messageInput.placeholder = `Replying to: "${message.message.substring(0, 50)}..."`;
+                messageInput.focus();
+            }
+        }
+
+        function sendCounselorMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            socket.emit('send-message', {
+                message: message,
+                username: 'Counselor',
+                replyTo: selectedMessage,
+                useAI: false
+            });
+
+            messageInput.value = '';
+            messageInput.placeholder = 'Type your response...';
+            
+            // Mark as responded
+            if (selectedMessage) {
+                const pendingMsg = pendingDiv.querySelector(`[data-message-id="${selectedMessage}"]`);
+                if (pendingMsg) {
+                    pendingMsg.classList.remove('awaiting-response');
+                    pendingMsg.classList.add('responded');
+                }
+                selectedMessage = null;
+            }
+        }
+
+        function addMessageToHistory(data) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            
+            if (data.type === 'counselor') {
+                messageDiv.classList.add('counselor-message');
+            } else if (data.type === 'ai') {
+                messageDiv.classList.add('ai-message');
+            }
+            
+            const time = new Date(data.timestamp).toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            const avatar = data.type === 'counselor' ? 'C' : (data.type === 'ai' ? 'AI' : data.username.charAt(0).toUpperCase());
+            const senderName = data.type === 'counselor' ? 'Counselor' : (data.type === 'ai' ? 'AI Assistant' : data.username);
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div>
+                    <div class="message-content">
+                        ${escapeHtml(data.message)}
+                        ${data.type === 'ai' ? '<span class="ai-badge">AI</span>' : ''}
+                    </div>
+                    <div class="message-time">
+                        ${time} • ${senderName}
+                        ${data.replyTo ? ' <span style="opacity: 0.7;">(Reply)</span>' : ''}
+                    </div>
+                </div>
+            `;
+            
+            fullHistoryDiv.appendChild(messageDiv);
+            fullHistoryDiv.scrollTop = fullHistoryDiv.scrollHeight;
+        }
+
+        function updatePendingCount() {
+            const count = pendingDiv.querySelectorAll('.message-thread.awaiting-response').length;
+            pendingCount.textContent = count;
+            pendingCount.style.display = count > 0 ? 'flex' : 'none';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendCounselorMessage();
+            }
+        });
+
+        // AI toggle
+        document.getElementById('aiToggle').addEventListener('change', function(e) {
+            fetch('/api/toggle-ai', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counsellor Portal - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">🛡️ Counsellor Portal</div>
+                <div class="navbar-nav">
+                    <a href="counsellor.html" class="nav-link">Dashboard</a>
+                    <a href="chat-requests.html" class="nav-link">Chat Requests</a>
+                    <a href="progress.html" class="nav-link">Case Notes</a>
+                    <div class="user-menu">
+                        <div class="user-avatar">C</div>
+                        <a href="index.html" class="nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px;">
+        <div class="dashboard-header fade-in">
+            <h1 class="dashboard-title">Welcome, Counselor Sarah</h1>
+            <p class="dashboard-subtitle">Manage your cases and support survivors</p>
+        </div>
+
+        <div class="stats-grid fade-in">
+            <div class="stat-card">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Active Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">45</div>
+                <div class="stat-label">Total Sessions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">4.9</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 32px;">
+            <div class="card-header">
+                <h2 class="card-title">📋 Active Cases</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Case ID</th>
+                                <th>Client</th>
+                                <th>Last Session</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#CASE-001</td>
+                                <td>Anonymous User A</td>
+                                <td>2 hours ago</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <div style="width: 100px; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                        <div style="height: 100%; width: 75%; background: var(--success-gradient);"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="chat.html" class="btn btn-sm btn-primary">View</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#CASE-002</td>
+                                <td>Anonymous User B</td>
+                                <td>1 day ago</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>
+                                    <div style="width: 100px; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                        <div style="height: 100%; width: 60%; background: var(--primary-gradient);"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="chat.html" class="btn btn-sm btn-primary">View</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#CASE-003</td>
+                                <td>Anonymous User C</td>
+                                <td>3 days ago</td>
+                                <td><span class="badge badge-warning">Follow-up</span></td>
+                                <td>
+                                    <div style="width: 100px; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                        <div style="height: 100%; width: 40%; background: var(--warning-gradient);"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="chat.html" class="btn btn-sm btn-primary">View</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 32px;">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📝 Case Notes</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 20px; padding: 16px; background: #f7fafc; border-radius: var(--radius-md);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-weight: 600;">Case #CASE-001</span>
+                            <span style="font-size: 12px; color: var(--text-secondary);">Dec 15, 2024</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 12px;">Client showed significant progress in today's session. Discussed coping strategies...</p>
+                        <a href="#" class="btn btn-sm btn-primary">View Full Notes</a>
+                    </div>
+                    <div style="padding: 16px; background: #f7fafc; border-radius: var(--radius-md);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-weight: 600;">Case #CASE-002</span>
+                            <span style="font-size: 12px; color: var(--text-secondary);">Dec 14, 2024</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 12px;">Initial assessment completed. Client is ready to begin structured sessions...</p>
+                        <a href="#" class="btn btn-sm btn-primary">View Full Notes</a>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Add New Case Note</a>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Progress Tracking</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Sessions This Month</span>
+                            <span style="font-weight: 600;">28</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 70%; background: var(--primary-gradient);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Cases Resolved</span>
+                            <span style="font-weight: 600;">15</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 60%; background: var(--success-gradient);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Client Satisfaction</span>
+                            <span style="font-weight: 600;">98%</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 98%; background: var(--accent-gradient);"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Response Time</span>
+                            <span style="font-weight: 600;">5 min</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 90%; background: var(--secondary-gradient);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 32px;">
+            <div class="card-header">
+                <h2 class="card-title">🔔 Pending Chat Requests</h2>
+            </div>
+            <div class="card-body">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--border-color);">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div class="message-avatar">U</div>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">New Chat Request</div>
+                            <div style="color: var(--text-secondary); font-size: 14px;">Waiting for 5 minutes</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="chat.html" class="btn btn-primary btn-sm">Accept</a>
+                        <button class="btn btn-outline btn-sm">Decline</button>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px;">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <div class="message-avatar">U</div>
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">New Chat Request</div>
+                            <div style="color: var(--text-secondary); font-size: 14px;">Waiting for 12 minutes</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="chat.html" class="btn btn-primary btn-sm">Accept</a>
+                        <button class="btn btn-outline btn-sm">Decline</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="chat-requests.html" class="btn btn-primary" style="width: 100%;">View All Requests</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Survivor Support</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .test-box {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 { color: #667eea; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🧪 System Test</h1>
+        <p>If you can see this page, your browser is working!</p>
+        
+        <div id="results">
+            <p>Checking files...</p>
+        </div>
+        
+        <hr style="margin: 20px 0;">
+        
+        <h2>Quick Links:</h2>
+        <p><a href="index.html" style="color: #667eea; font-weight: bold;">→ Go to Login Page</a></p>
+        <p><a href="victim.html" style="color: #667eea; font-weight: bold;">→ Go to Survivor Portal</a></p>
+    </div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        // Check if CSS file exists
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'style.css';
+        document.head.appendChild(link);
+        
+        link.onload = function() {
+            results.innerHTML += '<p class="success">✓ style.css loaded successfully!</p>';
+        };
+        
+        link.onerror = function() {
+            results.innerHTML += '<p class="error">✗ style.css NOT found. Make sure style.css is in the same folder.</p>';
+        };
+        
+        // Test JavaScript
+        results.innerHTML += '<p class="success">✓ JavaScript is working!</p>';
+        
+        // Check if we're running from file:// or http://
+        if (window.location.protocol === 'file:') {
+            results.innerHTML += '<p style="color: orange;">⚠ Running from file:// - Some features may be limited. Consider using a local server.</p>';
+        } else {
+            results.innerHTML += '<p class="success">✓ Running from web server (http:// or https://)</p>';
+        }
+    </script>
+</body>
+</html>
+
+

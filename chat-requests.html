@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Requests - Admin Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">🛡️ Admin Portal</div>
+                <div class="navbar-nav">
+                    <a href="admin.html" class="nav-link">Dashboard</a>
+                    <a href="manager-user.html" class="nav-link">Manage Users</a>
+                    <a href="chat-requests.html" class="nav-link">Chat Requests</a>
+                    <div class="user-menu">
+                        <div class="user-avatar">A</div>
+                        <a href="index.html" class="nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px;">
+        <div class="dashboard-header fade-in">
+            <h1 class="dashboard-title">💬 Chat Requests</h1>
+            <p class="dashboard-subtitle">Monitor and manage all chat requests</p>
+        </div>
+
+        <div style="display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap;">
+            <select class="form-select" style="width: 200px;">
+                <option>All Status</option>
+                <option>Pending</option>
+                <option>Active</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+            <select class="form-select" style="width: 200px;">
+                <option>All Priority</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+            <input type="text" class="form-input" placeholder="Search requests..." style="flex: 1; min-width: 200px;">
+        </div>
+
+        <div class="stats-grid fade-in" style="margin-bottom: 32px;">
+            <div class="stat-card">
+                <div class="stat-value">23</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">45</div>
+                <div class="stat-label">Active Chats</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Waiting > 10 min</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">156</div>
+                <div class="stat-label">Completed Today</div>
+            </div>
+        </div>
+
+        <div class="card fade-in">
+            <div class="card-header">
+                <h2 class="card-title">Pending Chat Requests</h2>
+                <p class="card-subtitle">Requests waiting for counselor assignment</p>
+            </div>
+            <div class="card-body">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--border-color); background: #fff5f5;">
+                    <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+                        <div class="message-avatar" style="background: var(--danger-color);">U</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                                Emergency Request
+                                <span class="badge badge-danger">High Priority</span>
+                            </div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-bottom: 4px;">Waiting for 15 minutes</div>
+                            <div style="color: var(--text-secondary); font-size: 12px;">Requested: Emergency support needed</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="chat.html" class="btn btn-primary">Assign Counselor</a>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--border-color);">
+                    <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+                        <div class="message-avatar">U</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                                Chat Request
+                                <span class="badge badge-primary">Medium Priority</span>
+                            </div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-bottom: 4px;">Waiting for 8 minutes</div>
+                            <div style="color: var(--text-secondary); font-size: 12px;">Requested: General counseling support</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="chat.html" class="btn btn-primary">Assign Counselor</a>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--border-color);">
+                    <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+                        <div class="message-avatar">U</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                                Chat Request
+                                <span class="badge badge-success">Low Priority</span>
+                            </div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-bottom: 4px;">Waiting for 5 minutes</div>
+                            <div style="color: var(--text-secondary); font-size: 12px;">Requested: Information and resources</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="chat.html" class="btn btn-primary">Assign Counselor</a>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px;">
+                    <div style="display: flex; align-items: center; gap: 16px; flex: 1;">
+                        <div class="message-avatar">U</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+                                Chat Request
+                                <span class="badge badge-primary">Medium Priority</span>
+                            </div>
+                            <div style="color: var(--text-secondary); font-size: 14px; margin-bottom: 4px;">Waiting for 3 minutes</div>
+                            <div style="color: var(--text-secondary); font-size: 12px;">Requested: Follow-up session</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="chat.html" class="btn btn-primary">Assign Counselor</a>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 32px;">
+            <div class="card-header">
+                <h2 class="card-title">Active Chat Sessions</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Session ID</th>
+                                <th>User</th>
+                                <th>Counselor</th>
+                                <th>Started</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#CHAT-001</td>
+                                <td>Anonymous User A</td>
+                                <td>Sarah Counselor</td>
+                                <td>2 hours ago</td>
+                                <td>45 min</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td><a href="chat.html" class="btn btn-sm btn-primary">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>#CHAT-002</td>
+                                <td>Anonymous User B</td>
+                                <td>Dr. Johnson</td>
+                                <td>1 hour ago</td>
+                                <td>30 min</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td><a href="chat.html" class="btn btn-sm btn-primary">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>#CHAT-003</td>
+                                <td>Anonymous User C</td>
+                                <td>Sarah Counselor</td>
+                                <td>30 min ago</td>
+                                <td>20 min</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td><a href="chat.html" class="btn btn-sm btn-primary">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 32px;">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Request Statistics</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Average Response Time</span>
+                            <span style="font-weight: 600;">4.5 min</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 90%; background: var(--success-gradient);"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Requests Handled Today</span>
+                            <span style="font-weight: 600;">156</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 78%; background: var(--primary-gradient);"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: var(--text-secondary);">Satisfaction Rate</span>
+                            <span style="font-weight: 600;">96%</span>
+                        </div>
+                        <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                            <div style="height: 100%; width: 96%; background: var(--accent-gradient);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">⚙️ Quick Actions</h2>
+                </div>
+                <div class="card-body">
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <button class="btn btn-primary" style="width: 100%;">Assign All Pending</button>
+                        <button class="btn btn-secondary" style="width: 100%;">Generate Report</button>
+                        <button class="btn btn-accent" style="width: 100%;">Export Chat Logs</button>
+                        <button class="btn btn-outline" style="width: 100%;">View Analytics</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

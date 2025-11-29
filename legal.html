@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Rights & Resources</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">🛡️ Survivor Support</div>
+                <div class="navbar-nav">
+                    <a href="victim.html" class="nav-link">Dashboard</a>
+                    <a href="seek-help.html" class="nav-link">Seek Help</a>
+                    <a href="chat.html" class="nav-link">Chat</a>
+                    <a href="legal.html" class="nav-link">Legal Rights</a>
+                    <a href="resources.html" class="nav-link">Resources</a>
+                    <div class="user-menu">
+                        <div class="user-avatar">U</div>
+                        <a href="index.html" class="nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px;">
+        <div class="dashboard-header fade-in">
+            <h1 class="dashboard-title">⚖️ Your Legal Rights</h1>
+            <p class="dashboard-subtitle">Know your rights and access legal resources</p>
+        </div>
+
+        <div class="grid grid-2" style="margin-top: 32px;">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📋 Know Your Rights</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 8px;">Right to Safety</h3>
+                        <p style="color: var(--text-secondary);">You have the right to live free from violence and abuse. You can seek protection orders and emergency assistance.</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 8px;">Right to Privacy</h3>
+                        <p style="color: var(--text-secondary);">Your personal information and case details are confidential and protected by law.</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 8px;">Right to Legal Representation</h3>
+                        <p style="color: var(--text-secondary);">You have the right to legal counsel and can access free or low-cost legal services.</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary-color); margin-bottom: 8px;">Right to Report</h3>
+                        <p style="color: var(--text-secondary);">You can report abuse to law enforcement without fear of retaliation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📄 Document Upload</h2>
+                </div>
+                <div class="card-body">
+                    <div style="border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 40px; text-align: center; margin-bottom: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">📎</div>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Upload legal documents securely</p>
+                        <input type="file" id="fileUpload" style="display: none;" multiple accept=".pdf,.doc,.docx">
+                        <button class="btn btn-primary" onclick="document.getElementById('fileUpload').click()">Choose Files</button>
+                    </div>
+                    <div id="uploadedFiles">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: #f7fafc; border-radius: var(--radius-sm); margin-bottom: 8px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span style="font-size: 24px;">📄</span>
+                                <div>
+                                    <div style="font-weight: 600;">Protection Order.pdf</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Uploaded 2 days ago</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📞 Legal Resources</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 16px; padding: 16px; background: #f7fafc; border-radius: var(--radius-md);">
+                        <h4 style="margin-bottom: 8px;">Legal Aid Services</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 8px;">Free legal assistance for survivors</p>
+                        <a href="#" class="btn btn-sm btn-primary">Contact</a>
+                    </div>
+                    <div style="margin-bottom: 16px; padding: 16px; background: #f7fafc; border-radius: var(--radius-md);">
+                        <h4 style="margin-bottom: 8px;">Court Support</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 8px;">Accompaniment to court hearings</p>
+                        <a href="#" class="btn btn-sm btn-primary">Request</a>
+                    </div>
+                    <div style="padding: 16px; background: #f7fafc; border-radius: var(--radius-md);">
+                        <h4 style="margin-bottom: 8px;">Document Templates</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 8px;">Legal document templates</p>
+                        <a href="#" class="btn btn-sm btn-primary">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2 class="card-title">📚 Legal Information</h2>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom: 16px;">
+                        <a href="#" style="display: block; padding: 12px; background: #f7fafc; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-primary); transition: all 0.3s;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Understanding Protection Orders</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Learn about how to obtain and enforce protection orders</div>
+                        </a>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <a href="#" style="display: block; padding: 12px; background: #f7fafc; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-primary); transition: all 0.3s;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Custody & Child Support</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Information about custody rights and child support</div>
+                        </a>
+                    </div>
+                    <div>
+                        <a href="#" style="display: block; padding: 12px; background: #f7fafc; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-primary); transition: all 0.3s;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Reporting to Law Enforcement</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Guide to reporting abuse and working with police</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('fileUpload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const uploadedFilesDiv = document.getElementById('uploadedFiles');
+            
+            Array.from(files).forEach(file => {
+                const fileDiv = document.createElement('div');
+                fileDiv.style.cssText = 'display: flex; align-items: center; justify-content: space-between; padding: 12px; background: #f7fafc; border-radius: var(--radius-sm); margin-bottom: 8px;';
+                fileDiv.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 24px;">📄</span>
+                        <div>
+                            <div style="font-weight: 600;">${file.name}</div>
+                            <div style="font-size: 12px; color: var(--text-secondary);">Uploaded just now</div>
+                        </div>
+                    </div>
+                    <span class="badge badge-primary">Uploading...</span>
+                `;
+                uploadedFilesDiv.appendChild(fileDiv);
+                
+                setTimeout(() => {
+                    fileDiv.querySelector('.badge').textContent = 'Uploaded';
+                    fileDiv.querySelector('.badge').className = 'badge badge-success';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
+

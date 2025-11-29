@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seek Help - Emergency Support</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-brand">🛡️ Survivor Support</div>
+                <div class="navbar-nav">
+                    <a href="victim.html" class="nav-link">Dashboard</a>
+                    <a href="seek-help.html" class="nav-link">Seek Help</a>
+                    <a href="chat.html" class="nav-link">Chat</a>
+                    <a href="legal.html" class="nav-link">Legal Rights</a>
+                    <a href="resources.html" class="nav-link">Resources</a>
+                    <div class="user-menu">
+                        <div class="user-avatar">U</div>
+                        <a href="index.html" class="nav-link">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px; max-width: 800px;">
+        <div class="card fade-in">
+            <div class="card-header">
+                <h1 class="card-title">🆘 Request Emergency Support</h1>
+                <p class="card-subtitle">We're here to help. Fill out the form below and our team will respond immediately.</p>
+            </div>
+
+            <form id="helpForm" onsubmit="handleHelpRequest(event)" class="card-body">
+                <div class="form-group">
+                    <label class="form-label">Type of Support Needed</label>
+                    <select class="form-select" name="supportType" required>
+                        <option value="">Select support type</option>
+                        <option value="emergency">Emergency - Immediate Assistance</option>
+                        <option value="counseling">Counseling Support</option>
+                        <option value="legal">Legal Advice</option>
+                        <option value="medical">Medical Assistance</option>
+                        <option value="shelter">Shelter/Housing</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Priority Level</label>
+                    <select class="form-select" name="priority" required>
+                        <option value="high">High - Urgent</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Describe Your Situation</label>
+                    <textarea class="form-textarea" name="description" placeholder="Please describe what you need help with. All information is confidential." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Preferred Contact Method</label>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="form-checkbox" name="contactMethod" value="chat">
+                            <span>Anonymous Chat</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="form-checkbox" name="contactMethod" value="phone">
+                            <span>Phone Call</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="form-checkbox" name="contactMethod" value="email">
+                            <span>Email</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">When do you need support?</label>
+                    <select class="form-select" name="urgency" required>
+                        <option value="immediate">Immediately</option>
+                        <option value="today">Today</option>
+                        <option value="this-week">This Week</option>
+                        <option value="flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="form-checkbox" name="anonymous" checked>
+                        <span>Keep my request anonymous</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="form-checkbox" name="consent" required>
+                        <span>I consent to being contacted by support staff</span>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">Submit Request</button>
+                    <a href="victim.html" class="btn btn-outline btn-lg">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+            <div class="card-header">
+                <h2 class="card-title">📞 Emergency Helpline</h2>
+            </div>
+            <div class="card-body">
+                <p style="margin-bottom: 16px;">If you're in immediate danger, please call:</p>
+                <div style="background: var(--danger-color); color: white; padding: 20px; border-radius: var(--radius-md); text-align: center; margin-bottom: 16px;">
+                    <div style="font-size: 32px; font-weight: 700; margin-bottom: 8px;">911</div>
+                    <div>Emergency Services</div>
+                </div>
+                <div style="background: var(--primary-gradient); color: white; padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                    <div style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">1-800-799-7233</div>
+                    <div>National Domestic Violence Hotline</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleHelpRequest(event) {
+            event.preventDefault();
+            alert('Your help request has been submitted. Our team will contact you shortly.');
+            window.location.href = 'victim.html';
+        }
+    </script>
+</body>
+</html>
+
